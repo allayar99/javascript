@@ -1,24 +1,49 @@
 
-const title = document.getElementById("title");
-const msg = document.querySelector(".msg");
-const btn = document.getElementById("btn");
-const countEl = document.getElementById("count");
+// const title = document.getElementById("title");
+// const msg = document.querySelector(".msg");
+// const btn = document.getElementById("btn");
+// const countEl = document.getElementById("count");
 
-let count = 0;
+// let count = 0;
 
-btn.addEventListener("click", () => {
-  count++;
-  countEl.textContent = count;
+// btn.addEventListener("click", () => {
+//   count++;
+//   countEl.textContent = count;
 
-  msg.textContent = "Button basildi ✅";
-  title.classList.toggle("big");
-  // class қосып-алып тастау (toggle)
-  title.classList.toggle("red");
-  msg.classList.toggle("green");
-});
+//   msg.textContent = "Button basildi ✅";
+//   title.classList.toggle("big");
+//   // class қосып-алып тастау (toggle)
+//   title.classList.toggle("red");
+//   msg.classList.toggle("green");
+// });
 
-title.classList.toggle("big");
+// title.classList.toggle("big");
 
+let form = document.getElementById("todoform");
+let taskInput = document.getElementById("taskInput");
+let taskList = document.getElementById("taskList");
+
+form.addEventListener("submit", (event) =>{
+  event.preventDefault()
+  let taskText = taskInput.value.trim()
+
+  if (taskText === "") return;
+
+  let li = document.createElement("li")
+  li.classList.add("task-item")
+  li.textContent = taskText
+  let deleteBtn = document.createElement("button")
+  deleteBtn.textContent = "delete"
+  deleteBtn.classList.add("delebtn")
+  deleteBtn.addEventListener("click", () => {
+    li.remove()
+  })
+
+  li.appendChild(deleteBtn)
+  taskList.appendChild(li)
+
+  taskInput.value = ""
+} )
 
 
 
